@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SLUview — Mini Yelp Replica</title>
+  <link rel="stylesheet" href="slu.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>SLUview</h1>
+    <p class="tagline">Student-built mini review site</p>
+  </header>
+  <main class="container">
+    <aside class="col col-a">
+      <section class="filters">
+        <h2>Filters</h2>
+        <label>Category
+          <select><option>All</option><option>Restaurant</option><option>Cafe</option><option>Hotel</option></select>
+        </label>
+        <label>Price
+          <select><option>Any</option><option>$</option><option>$$</option></select>
+        </label>
+        <label>Rating
+          <select><option>Any</option><option>4+</option><option>3+</option></select>
+        </label>
+      </section>
+    </aside>
+
+    <section class="col col-b">
+      <h2>Featured Businesses</h2>
+      <div class="business-list">
+        <article class="biz-card">
+          <h3>Bluebird Coffee</h3>
+          <p class="meta">Cafe · St. Louis, MO · $ · ★★★★☆</p>
+          <p class="blurb">Cozy third-wave coffee shop, great pour-overs and study space.</p>
+        </article>
+
+        <article class="biz-card">
+          <h3>Maple & Main</h3>
+          <p class="meta">Restaurant · Chicago, IL · $$ · ★★★★☆</p>
+          <p class="blurb">Seasonal menu and warm atmosphere.</p>
+        </article>
+
+        <article class="biz-card">
+          <h3>Harborview Hotel</h3>
+          <p class="meta">Hotel · Seattle, WA · $$$ · ★★★★☆</p>
+          <p class="blurb">Comfortable stay with harbor views.</p>
+        </article>
+      </div>
+    </section>
+
+    <aside class="col col-c">
+      <h2>Latest Reviews</h2>
+      <div id="reviews-container">
+        <!-- Review cards will be inserted here by script -->
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>Created for CS HW1 — SLUview</p>
+  </footer>
+
+<script>
+fetch('data.json')
+  .then(r => r.json())
+  .then(data => {
+    const container = document.getElementById('reviews-container');
+    data.reviews.forEach(r => {
+      const card = document.createElement('div');
+      card.className = 'review-card';
+      card.innerHTML = '<h4>' + (r.reviewer || 'Anonymous') + ' — ' + (r.rating || '') + '★</h4>'
+                     + '<p class="date">' + (r.date || '') + '</p>'
+                     + '<p>' + (r.text || '') + '</p>'
+                     + '<p class="biz-meta">' + (r.business_name || '') + ' · ' + (r.city || '') + '</p>';
+      container.appendChild(card);
+    });
+  })
+  .catch(err => {
+    const c = document.getElementById('reviews-container');
+    c.innerHTML = '<p><em>Unable to load dynamic reviews. Please ensure data.json is present.</em></p>';
+  });
+</script>
+</body>
+</html>
